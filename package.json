@@ -1,0 +1,40 @@
+{
+  "name": "pwa-offline",
+  "version": "0.1.1",
+  "private": true,
+  "scripts": {
+    "dev": "next dev --turbopack",
+    "build": "next build --turbopack",
+    "start": "next start",
+    "lint": "eslint",
+    "preview": "serve dist -p 3001",
+    "build:sw:generate": "node scripts/generate.js",
+    "build:sw": "webpack",
+    "ver:patch": "npm version patch",
+    "ver:minor": "npm version minor",
+    "ver:major": "npm version major",
+    "release:patch": "npm run ver:patch && npm run build && npm run build:sw:generate && npm run build:sw",
+    "release:minor": "npm run ver:minor && npm run build && npm run build:sw:generate && npm run build:sw",
+    "release:major": "npm run ver:major && npm run build && npm run build:sw:generate && npm run build:sw"
+  },
+  "dependencies": {
+    "next": "15.5.4",
+    "react": "19.1.0",
+    "react-dom": "19.1.0"
+  },
+  "devDependencies": {
+    "@eslint/eslintrc": "^3",
+    "@tailwindcss/postcss": "^4",
+    "@types/node": "^20",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "eslint": "^9",
+    "eslint-config-next": "15.5.4",
+    "serve": "^14.2.5",
+    "tailwindcss": "^4",
+    "ts-loader": "^9.5.4",
+    "typescript": "^5",
+    "webpack": "^5.102.0",
+    "webpack-cli": "^6.0.1"
+  }
+}
